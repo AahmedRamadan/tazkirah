@@ -1,0 +1,220 @@
+:root {
+  --bg-color: #f4f7f6;
+  --card-bg: #ffffff;
+  --primary-blue: #a3c4f3;
+  --text-color: #555555;
+  --light-border: #e0e0e0;
+}
+
+body {
+  font-family: "Cairo", sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.planner-card {
+  background-color: var(--card-bg);
+  width: 100%;
+  max-width: 500px; /* ممتاز للموبايل وحجم مناسب على اللاب توب */
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.header-title {
+  background-color: var(--primary-blue);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 20px;
+  display: inline-block;
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.date-input {
+  border: none;
+  border-bottom: 2px dotted var(--light-border);
+  font-family: inherit;
+  color: var(--text-color);
+  outline: none;
+  text-align: center;
+}
+
+/* تنسيق الجداول والشبكات (Grid) */
+.prayers-grid {
+  display: grid;
+  grid-template-columns: 60px repeat(5, 1fr);
+  gap: 10px;
+  text-align: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.prayer-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.row-label {
+  font-size: 14px;
+  text-align: right;
+}
+
+/* تنسيق الـ Checkbox عشان يكون مدور زي الصورة */
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  background-color: var(--primary-blue);
+  border-radius: 50%; /* بيخليها دايرة */
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+input[type="checkbox"]:checked {
+  opacity: 1;
+  background-color: #6a9ce2; /* لون أغمق لما تعلم عليها */
+}
+
+/* الأذكار */
+.azkar-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.azkar-grid label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* المدخلات النصية */
+.input-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 10px;
+}
+
+.line-input {
+  flex-grow: 1;
+  border: none;
+  border-bottom: 2px dotted var(--light-border);
+  background: transparent;
+  outline: none;
+  padding: 5px;
+  font-family: inherit;
+}
+
+/* قسم المياه */
+.water-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.water-cups {
+  display: flex;
+  gap: 5px;
+}
+
+.cup {
+  width: 25px;
+  height: 30px;
+  border: 2px solid var(--primary-blue);
+  border-radius: 0 0 10px 10px; /* شكل الكوباية */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--primary-blue);
+  cursor: pointer;
+}
+
+.cup.active {
+  background-color: var(--primary-blue);
+  color: white;
+}
+
+/* قسم المهام */
+.section-title {
+  background-color: var(--primary-blue);
+  color: white;
+  text-align: center;
+  padding: 8px;
+  border-radius: 15px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.task-list {
+  margin-bottom: 20px;
+}
+
+.task-category {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.footer-logo {
+  text-align: left;
+  color: var(--light-border);
+  font-weight: 700;
+  font-size: 18px;
+  margin-top: 20px;
+}
+/* تنسيق قسم المهام الأساسي (عربي - RTL) */
+.tasks-group {
+  width: 100%;
+}
+
+.task-row {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  margin-bottom: 20px;
+  flex-direction: row; /* ده بيخلي الترتيب الطبيعي للمحتوى */
+}
+
+/* الدايرة بتكون أول حاجة على اليمين */
+.task-check {
+  margin-left: 15px; /* مسافة بين الدايرة والسطر على شمالها */
+  margin-bottom: 5px; /* عشان تنزل شوية بمحاذاة السطر */
+}
+
+/* السطر بيفرد لباقي الشاشة */
+.task-input {
+  flex-grow: 1;
+  border: none;
+  border-bottom: 2px dotted #c5d6f1;
+  background: transparent;
+  outline: none;
+  padding: 5px 0;
+  font-size: 16px;
+  font-family: inherit;
+  color: inherit;
+  text-align: right; /* الكلام بيتكتب من اليمين */
+}

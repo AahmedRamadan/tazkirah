@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تَذْكِرَة - المتابعة اليومية</title>
+    <!-- استدعاء خط عربي من جوجل عشان الشكل يكون مريح -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="planner-card">
+        <!-- الترويسة -->
+        <header>
+            <div class="header-title">بسم الله، نبدأ على بركة الله</div>
+            <div class="date-container">
+                <input type="date" id="day-date" class="date-input">
+            </div>
+        </header>
+
+        <!-- قسم الصلوات -->
+        <section class="prayers-section">
+            <div class="prayers-grid">
+                <div></div> <!-- خلية فاضية للترتيب -->
+                <div class="prayer-name">الفجر</div>
+                <div class="prayer-name">الظهر</div>
+                <div class="prayer-name">العصر</div>
+                <div class="prayer-name">المغرب</div>
+                <div class="prayer-name">العشاء</div>
+                <div class="row-label">الفرض</div>
+                <input type="checkbox" id="fajr-fard" class="prayer-check" data-prayer="fajr" data-type="fard">
+                <input type="checkbox" id="dhuhr-fard" class="prayer-check" data-prayer="dhuhr" data-type="fard">
+                <input type="checkbox" id="asr-fard" class="prayer-check" data-prayer="asr" data-type="fard">
+                <input type="checkbox" id="maghrib-fard" class="prayer-check" data-prayer="maghrib" data-type="fard">
+                <input type="checkbox" id="isha-fard" class="prayer-check" data-prayer="isha" data-type="fard">
+
+                <div class="row-label">السنة</div>
+                <input type="checkbox" id="fajr-sunnah" class="prayer-check" data-prayer="fajr" data-type="sunnah">
+                <input type="checkbox" id="dhuhr-sunnah" class="prayer-check" data-prayer="dhuhr" data-type="sunnah">
+                <input type="checkbox" id="asr-sunnah" class="prayer-check" data-prayer="asr" data-type="sunnah">
+                <input type="checkbox" id="maghrib-sunnah" class="prayer-check" data-prayer="maghrib" data-type="sunnah">
+                <input type="checkbox" id="isha-sunnah" class="prayer-check" data-prayer="isha" data-type="sunnah">
+            </div>
+        </section>
+        <!-- قسم الأذكار - انسخ الجزء ده وحطه مكان القديم -->
+        <section class="azkar-section">
+            <div class="azkar-grid">
+                <label><input type="checkbox" id="azkar-morning" class="azkar-check" data-zekr="morning"> أذكار الصباح</label>
+                <label><input type="checkbox" id="azkar-duha" class="azkar-check" data-zekr="duha"> صلاة الضحى</label>
+                <label><input type="checkbox" id="azkar-quran" class="azkar-check" data-zekr="quran"> ورد القرآن</label>
+                <label><input type="checkbox" id="azkar-evening" class="azkar-check" data-zekr="evening"> أذكار المساء</label>
+                <label><input type="checkbox" id="azkar-sleep" class="azkar-check" data-zekr="sleep"> أذكار النوم</label>
+                <label><input type="checkbox" id="azkar-qiyam" class="azkar-check" data-zekr="qiyam"> قيام الليل</label>
+                <label><input type="checkbox" id="azkar-sadaqah" class="azkar-check" data-zekr="sadaqah"> صدقة</label>
+            </div>
+            
+            <div class="custom-inputs">
+                <div class="input-group">
+                    <span>ذكر اليوم:</span>
+                    <input type="text" id="zekr-text" class="line-input custom-text-input">
+                </div>
+                <div class="input-group">
+                    <span>دعاء اليوم:</span>
+                    <input type="text" id="duaa-text" class="line-input custom-text-input">
+                </div>
+            </div>
+        </section>
+        <!-- قسم شرب الماء -->
+        <section class="water-section">
+            <span class="water-title">شرب الماء:</span>
+            <div class="water-cups">
+                <!-- 8 أكواب مياه -->
+                <div class="cup">1</div><div class="cup">2</div><div class="cup">3</div><div class="cup">4</div>
+                <div class="cup">5</div><div class="cup">6</div><div class="cup">7</div><div class="cup">8</div>
+            </div>
+        </section>
+            
+           <!-- قسم المهام -->
+        <section class="tasks-section">
+            <h3 class="section-title">مهامي اليوم</h3>
+            
+            <div class="tasks-group">
+                <h4 class="tasks-title">الأولويات:</h4>
+                <div class="task-row">
+                    <input type="text" id="priority-task-1" class="task-input line-input">
+                    <input type="checkbox" id="priority-check-1" class="task-check">
+                </div>
+                <div class="task-row">
+                    <input type="text" id="priority-task-2" class="task-input line-input">
+                    <input type="checkbox" id="priority-check-2" class="task-check">
+                </div>
+                <div class="task-row">
+                    <input type="text" id="priority-task-3" class="task-input line-input">
+                    <input type="checkbox" id="priority-check-3" class="task-check">
+                </div>
+            </div>
+
+            <div class="tasks-group" style="margin-top: 20px;">
+                <h4 class="tasks-title">باقي المهام:</h4>
+                <div class="task-row">
+                    <input type="text" id="other-task-1" class="task-input line-input">
+                    <input type="checkbox" id="other-check-1" class="task-check">
+                </div>
+                <div class="task-row">
+                    <input type="text" id="other-task-2" class="task-input line-input">
+                    <input type="checkbox" id="other-check-2" class="task-check">
+                </div>
+                <div class="task-row">
+                    <input type="text" id="other-task-3" class="task-input line-input">
+                    <input type="checkbox" id="other-check-3" class="task-check">
+                </div>
+            </div>
+        </section>
+        
+        <div class="footer-logo">تَذْكِرَة</div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+</body>
+</html>
